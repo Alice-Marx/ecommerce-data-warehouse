@@ -1,0 +1,20 @@
+[Unit]
+Description=Ecommerce Data Warehouse AI Metric QA Service
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/ecommerce-data-warehouse/current
+EnvironmentFile=-/etc/ecommerce-dw/ai.env
+ExecStart=/usr/bin/python3 /opt/ecommerce-data-warehouse/current/ai_service/server.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/ecommerce-data-warehouse/current
+
+[Install]
+WantedBy=multi-user.target

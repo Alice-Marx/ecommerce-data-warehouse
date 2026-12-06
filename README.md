@@ -92,8 +92,11 @@ flowchart LR
 ecommerce-data-warehouse/
 ├── .github/workflows/          # GitHub Actions CI
 ├── airflow/dags/               # Airflow 每日调度 DAG
-├── dashboard/                  # 轻量可视化展示页
-├── deploy/aliyun/              # 阿里云服务器部署脚本
+├── ai_service/                 # AI 指标问答服务（企业模型 / 演示占位）
+├── dashboard/                  # 轻量可视化展示页 + AI 聊天面板
+├── deploy/
+│   ├── aliyun/                 # 展示服务器部署
+│   └── prod/                   # 高配置服务器完整部署
 ├── docs/                       # 架构、建模、指标、质量、简历与面试文档
 ├── offline-spark-scala/        # Scala Spark 模块
 ├── realtime-flink-java/        # Java Flink 模块
@@ -188,6 +191,55 @@ bash deploy/aliyun/start_dashboard.sh
 ```
 
 公网演示地址：**https://www.jianweilimarx.top/ecommerce-data-warehouse/**
+
+## 🤖 AI 数仓助手
+
+项目提供企业交付标准的 AI 指标问答入口，支持两种模式：
+
+- **企业模型模式**：通过环境变量接入 OpenAI 兼容模型或 workshop 模型池。
+- **演示占位模式**：不配置 Key，不调用外部模型，页面保留完整聊天入口。
+
+接口：
+
+```text
+GET  /api/ai/health
+POST /api/ai/chat
+```
+
+安全边界：
+
+- 只读取 `dashboard/data.json` 中的演示指标。
+- 不连接企业生产数据库，不执行 SQL。
+- 密钥不进入 Git 仓库。
+- 支持请求体限制、问题长度限制、历史长度限制和速率限制。
+- 不记录用户问题和模型响应内容。
+
+本地启动：
+
+```bash
+python ai_service/server.py
+python -m unittest discover -s ai_service -v
+```
+
+## 🏭 完整部署与演示裁剪
+
+项目代码按完整功能交付，公网演示只做运行裁剪：
+
+| 能力 | GitHub 完整项目 | 公网演示 |
+|---|---|---|
+| ODS/DWD/DWS/ADS | 包含 | 展示结果 |
+| Scala + Spark | 包含 | 不运行重任务 |
+| Java + Flink + Kafka | 包含 | 不运行 |
+| Airflow | 包含 | 展示 DAG |
+| AI 指标问答 | 支持真实模型 | placeholder |
+| 生产部署配置 | `deploy/prod/` | `deploy/aliyun/` |
+
+高配置服务器完整部署：
+
+```bash
+cp deploy/prod/.env.example .env
+docker compose -f docker-compose.yml -f deploy/prod/docker-compose.yml up -d --build
+```
 
 ## 🐳 Docker 组件环境
 
@@ -333,10 +385,12 @@ generate_mock_data
 当前仓库已完成以下验证：
 
 - Python 单元测试：**4/4 通过**。
+- AI 服务单元测试：**4/4 通过**。
 - Python 语法检查：**7 个文件通过**。
 - 本地流水线：**通过**。
 - 模拟数据质量校验：**PASS，0 错误**。
 - Maven 全模块构建：**通过**，Scala 与 Java 主类均成功打包。
+- AI 公网健康检查与 placeholder 聊天接口：**通过**。
 - Maven POM、Java POJO、Docker YAML、Markdown 链接、Scala/SQL 静态检查通过。
 
 完整记录见 [验证报告](outputs/validation_report.md)。
@@ -368,6 +422,7 @@ generate_mock_data
 | [简历展示指南](docs/05-resume-guide.md) | 项目亮点、STAR 讲解、简历写法 |
 | [面试问答](docs/06-interview-qa.md) | 常见面试问题与回答思路 |
 | [岗位对齐](docs/07-jd-alignment.md) | 项目能力与数仓实习生 JD 映射 |
+| [企业级部署](docs/08-production-deployment.md) | 完整功能、演示裁剪、数据安全与生产运维 |
 
 ## 📄 License
 

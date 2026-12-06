@@ -30,6 +30,10 @@ jobs:
         run: |
           python -m unittest discover -s tests -v
 
+      - name: Run AI service tests
+        run: |
+          python -m unittest discover -s ai_service -v
+
       - name: Generate mock data
         run: |
           python src/python/generate_mock_data.py --output-dir data/mock

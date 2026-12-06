@@ -1,0 +1,28 @@
+services:
+  kafka:
+    restart: unless-stopped
+    volumes:
+      - kafka-data:/bitnami/kafka
+
+  flink-jobmanager:
+    restart: unless-stopped
+    volumes:
+      - flink-checkpoints:/opt/flink/checkpoints
+
+  flink-taskmanager:
+    restart: unless-stopped
+    volumes:
+      - flink-checkpoints:/opt/flink/checkpoints
+
+  spark-master:
+    restart: unless-stopped
+
+  spark-worker:
+    restart: unless-stopped
+
+  ai-service:
+    restart: unless-stopped
+
+volumes:
+  kafka-data:
+  flink-checkpoints:

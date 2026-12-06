@@ -10,6 +10,8 @@
 |---|---|
 | Python 语法 AST 检查 | PASS，7 个 Python 文件 |
 | Python 单元测试 | PASS，4/4 |
+| AI 服务单元测试 | PASS，4/4 |
+| AI 服务语法检查 | PASS |
 | 本地流水线（跳过 Spark） | PASS |
 | 模拟数据质量校验 | PASS，0 错误 |
 | Maven POM XML 解析 | PASS，3 个 POM |
@@ -23,6 +25,9 @@
 | Scala 分隔符静态检查 | PASS |
 | SQL 分隔符静态检查 | PASS，7 个 SQL 文件 |
 | 项目必需文件完整性 | PASS，25 个文件 |
+| AI 公网健康检查 | PASS，`/api/ai/health` |
+| AI 公网聊天接口 | PASS，placeholder 响应 |
+| AI 聊天面板 | PASS，Playwright 无控制台错误 |
 
 ## 模拟数据规模
 

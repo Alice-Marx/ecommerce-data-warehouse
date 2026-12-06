@@ -30,3 +30,13 @@ bash deploy/aliyun/start_dashboard.sh
 
 - 自定义域名：https://www.jianweilimarx.top/ecommerce-data-warehouse/
 - 链路：域名 → 10.0.0.1 Nginx → WireGuard → 10.0.0.6 Nginx 容器
+
+## AI 数仓助手
+
+页面右下角提供 AI 聊天入口，支持快捷问题和自由输入。
+
+- 演示地址：`https://www.jianweilimarx.top/ecommerce-data-warehouse/`
+- 健康检查：`https://www.jianweilimarx.top/api/ai/health`
+- 聊天接口：`POST https://www.jianweilimarx.top/api/ai/chat`
+- 演示模式：placeholder，不调用真实模型。
+- 企业模式：通过服务器环境变量配置模型通道。

@@ -14,6 +14,7 @@
 | Python/Java/Scala | Python 数据与编排、Java Flink 实时作业、Scala Spark 离线作业 |
 | Hive/Spark/Flink | Hive SQL、Spark 3.5、Flink 1.18、Kafka |
 | AI 辅助开发 | 使用 AI 完成代码、文档、测试与部署验证 |
+| AI 工程化接入 | 企业模型模式、演示占位模式、环境变量密钥、速率限制与数据边界 |
 
 ## 面试可讲链路
 

@@ -11,6 +11,7 @@
 - **Scala 2.12 + Spark 3.5**：离线 ODS/DWD/DWS/ADS 建模、SCD2 维表、增量事实表。
 - **Hive SQL / Spark SQL**：数仓表结构、指标计算、分层模型落地。
 - **Airflow**：离线任务依赖调度与失败重试。
+- **AI Service**：企业模型/演示占位双模式，基于演示指标回答数仓与经营问题。
 
 > 项目默认使用模拟数据，不依赖真实企业数据。大数据组件可通过 Docker Compose 启动；本地也可以只运行 Python 数据生成与质量校验。
 
@@ -45,6 +46,7 @@ flowchart LR
     G --> H[DWS Summary Layer]
     H --> I[ADS Application Layer]
     I --> J[BI / Resume Dashboard]
+    I --> M[AI Metric QA Service]
     K[Airflow DAG] --> B
     K --> F
     K --> H
