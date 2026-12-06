@@ -70,7 +70,7 @@ WHERE order_status IN ('COMPLETED', 'SHIPPED', 'PAID')
 GROUP BY dt;
 ```
 
-## 6. 面试讲解要点
+## 6. 口径落地要点
 
 - GMV 与实付不是同一个指标，GMV 使用商品原价，实付使用优惠后金额。
 - 订单数按订单去重，商品件数按数量求和，二者不能混用。

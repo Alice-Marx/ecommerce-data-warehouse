@@ -1,8 +1,8 @@
-# 电商数仓项目架构设计
+# 企业级电商数仓与 AI 指标问答平台架构设计
 
 ## 1. 项目定位
 
-本项目是一个面向简历展示与面试讲解的电商零售数仓项目，覆盖从模拟业务数据、离线数仓建模、实时计算到数据质量与调度的完整链路。
+本项目是一个面向企业交付场景的电商数仓与 AI 指标问答平台，覆盖数据接入、离线数仓建模、实时计算、数据质量、任务调度、AI 问答、可视化和多环境部署的完整链路。
 
 技术分工：
 
@@ -45,7 +45,7 @@ flowchart LR
     F --> G[DWD Detail Layer]
     G --> H[DWS Summary Layer]
     H --> I[ADS Application Layer]
-    I --> J[BI / Resume Dashboard]
+    I --> J[BI / Analytics Dashboard]
     I --> M[AI Metric QA Service]
     K[Airflow DAG] --> B
     K --> F
