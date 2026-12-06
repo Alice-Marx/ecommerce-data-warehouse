@@ -104,7 +104,7 @@ object DwdModelJob {
   ): DataFrame = {
     val ordered = Window.partitionBy(keyColumns.map(col): _*).orderBy(col(snapshotColumn))
     val withChange = source
-      .dropDuplicates((keyColumns :+ snapshotColumn): _*)
+      .dropDuplicates(keyColumns :+ snapshotColumn)
       .withColumn("attribute_hash", xxhash64(attributeColumns.map(col): _*))
       .withColumn("previous_hash", lag(col("attribute_hash"), 1).over(ordered))
       .withColumn("change_flag", when(col("previous_hash").isNull || col("attribute_hash") =!= col("previous_hash"), 1).otherwise(0))
@@ -113,7 +113,8 @@ object DwdModelJob {
     val versions = withChange
       .groupBy((keyColumns ++ Seq("version")).map(col): _*)
       .agg(
-        (min(col(snapshotColumn)).as("valid_from") +: attributeColumns.map(name => first(col(name)).as(name))): _*
+        min(col(snapshotColumn)).as("valid_from"),
+        attributeColumns.map(name => first(col(name)).as(name)): _*
       )
 
     val versionWindow = Window.partitionBy(keyColumns.map(col): _*).orderBy(col("valid_from"))

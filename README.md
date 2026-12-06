@@ -302,11 +302,12 @@ generate_mock_data
 - Python 语法检查：**7 个文件通过**。
 - 本地流水线：**通过**。
 - 模拟数据质量校验：**PASS，0 错误**。
+- Maven 全模块构建：**通过**，Scala 与 Java 主类均成功打包。
 - Maven POM、Java POJO、Docker YAML、Markdown 链接、Scala/SQL 静态检查通过。
 
 完整记录见 [验证报告](outputs/validation_report.md)。
 
-> 当前开发环境未安装 Maven、Spark、Flink、Docker，因此尚未在本地执行完整大数据运行时验证；GitHub Actions 会执行 Maven 构建与 Python 测试。
+> Maven 构建已在本地通过；尚未执行 Spark/Flink 运行时验证与 Docker Compose 启动。GitHub Actions 会持续执行 Maven 构建与 Python 测试。
 
 ## 🛣 Roadmap
 

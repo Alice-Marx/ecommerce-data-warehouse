@@ -2,7 +2,7 @@
 
 - 验证日期：2026-12-06
 - 项目目录：`ecommerce-data-warehouse/`
-- 验证环境：Python 3.14.7、Java 1.8.0_503。
+- 验证环境：Python 3.14.7、Java 1.8.0_503、Maven 3.9.9。
 
 ## 已通过
 
@@ -13,6 +13,10 @@
 | 本地流水线（跳过 Spark） | PASS |
 | 模拟数据质量校验 | PASS，0 错误 |
 | Maven POM XML 解析 | PASS，3 个 POM |
+| Maven 全模块构建 | PASS，parent + Scala + Java |
+| Scala 编译 | PASS，`DwdModelJob` |
+| Java 编译 | PASS，Flink 实时作业 |
+| JAR 内容检查 | PASS，主类与模型类均被打包 |
 | Java POJO 编译 | PASS，`OrderEvent`、`RealtimeMetric` |
 | Docker Compose YAML 解析 | PASS |
 | Markdown 相对链接检查 | PASS |
@@ -36,8 +40,6 @@
 
 当前环境未安装以下工具，因此未执行完整大数据运行时验证：
 
-- Maven 构建。
-- Scala 编译。
 - Spark SQL 与 Spark 作业运行。
 - Flink 作业运行。
 - Docker Compose 启动。

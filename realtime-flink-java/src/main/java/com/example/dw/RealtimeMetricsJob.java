@@ -9,11 +9,13 @@ import org.apache.flink.api.common.state.ValueStateDescriptor;
 import org.apache.flink.api.common.typeinfo.TypeInformation;
 import org.apache.flink.api.common.typeinfo.Types;
 import org.apache.flink.configuration.Configuration;
-import org.apache.flink.connector.base.delivery.DeliveryGuarantee;
+import org.apache.flink.connector.base.DeliveryGuarantee;
 import org.apache.flink.connector.kafka.sink.KafkaRecordSerializationSchema;
+import org.apache.flink.connector.kafka.sink.KafkaRecordSerializationSchema.KafkaSinkContext;
 import org.apache.flink.connector.kafka.sink.KafkaSink;
 import org.apache.flink.connector.kafka.source.KafkaSource;
 import org.apache.flink.connector.kafka.source.enumerator.initializer.OffsetsInitializer;
+import org.apache.flink.connector.kafka.source.reader.deserializer.KafkaRecordDeserializationSchema;
 import org.apache.flink.streaming.api.datastream.DataStream;
 import org.apache.flink.streaming.api.environment.StreamExecutionEnvironment;
 import org.apache.flink.streaming.api.functions.KeyedProcessFunction;
@@ -43,6 +45,11 @@ public class RealtimeMetricsJob {
         @Override
         public TypeInformation<OrderEvent> getProducedType() {
             return TypeInformation.of(OrderEvent.class);
+        }
+
+        @Override
+        public boolean isEndOfStream(OrderEvent nextElement) {
+            return false;
         }
     }
 
@@ -120,7 +127,10 @@ public class RealtimeMetricsJob {
         }
 
         @Override
-        public ProducerRecord<byte[], byte[]> serialize(RealtimeMetric metric, Long timestamp) {
+        public ProducerRecord<byte[], byte[]> serialize(
+                RealtimeMetric metric,
+                KafkaSinkContext context,
+                Long timestamp) {
             byte[] key = String.valueOf(metric.getWindowStart()).getBytes(StandardCharsets.UTF_8);
             try {
                 byte[] value = objectMapper.writeValueAsBytes(metric);
@@ -148,14 +158,14 @@ public class RealtimeMetricsJob {
 
         StreamExecutionEnvironment environment = StreamExecutionEnvironment.getExecutionEnvironment();
         environment.setParallelism(1);
-        environment.getConfig().setAutoWatermarkIntervalMillis(1000);
+        environment.getConfig().setAutoWatermarkInterval(1000L);
 
         KafkaSource<OrderEvent> source = KafkaSource.<OrderEvent>builder()
                 .setBootstrapServers(bootstrapServers)
                 .setTopics(inputTopic)
                 .setGroupId(groupId)
                 .setStartingOffsets(OffsetsInitializer.earliest())
-                .setDeserializer(new EventDeserializer())
+                .setDeserializer(KafkaRecordDeserializationSchema.valueOnly(new EventDeserializer()))
                 .build();
 
         DataStream<OrderEvent> events = environment.fromSource(
