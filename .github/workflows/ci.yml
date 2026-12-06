@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    name: Python data pipeline tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Verify Python syntax
+        run: |
+          python -m compileall -q src/python airflow/dags tests
+
+      - name: Run unit tests
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: Generate mock data
+        run: |
+          python src/python/generate_mock_data.py --output-dir data/mock
+
+      - name: Run data-quality checks
+        run: |
+          python src/python/local_dq.py \
+            --data-dir data/mock \
+            --output outputs/data_quality_report.json \
+            --fail-on-error
+
+  maven-build:
+    name: Java and Scala build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "8"
+          cache: maven
+
+      - name: Build all Maven modules
+        run: |
+          mvn -B clean package
