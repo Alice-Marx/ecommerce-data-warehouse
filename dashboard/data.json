@@ -1,0 +1,272 @@
+{
+  "meta": {
+    "title": "电商零售数仓演示",
+    "date_range": [
+      "2026-01-01",
+      "2026-01-07"
+    ],
+    "seed": 2026,
+    "row_counts": {
+      "users": 50,
+      "products": 30,
+      "orders": 300,
+      "order_items": 560,
+      "payments": 263,
+      "refunds": 28,
+      "events": 1200
+    },
+    "quality": {
+      "status": "PASS",
+      "error_count": 0
+    }
+  },
+  "kpis": {
+    "gmv": 573324.6,
+    "pay_amount": 521986.86,
+    "refund_amount": 17535.79,
+    "order_count": 263,
+    "paid_order_count": 263,
+    "buyer_count": 50,
+    "item_count": 991,
+    "aov": 1984.7409125475285,
+    "refund_rate": 0.03359431308290021,
+    "pay_conversion_rate": 1.0
+  },
+  "daily": [
+    {
+      "date": "2026-01-01",
+      "gmv": 91099.23,
+      "pay_amount": 81641.22,
+      "refund_amount": 0.0,
+      "order_count": 35,
+      "paid_order_count": 35,
+      "buyer_count": 25,
+      "item_count": 150
+    },
+    {
+      "date": "2026-01-02",
+      "gmv": 73826.37,
+      "pay_amount": 67664.98,
+      "refund_amount": 0.0,
+      "order_count": 42,
+      "paid_order_count": 42,
+      "buyer_count": 31,
+      "item_count": 128
+    },
+    {
+      "date": "2026-01-03",
+      "gmv": 80285.93,
+      "pay_amount": 73122.74,
+      "refund_amount": 0.0,
+      "order_count": 40,
+      "paid_order_count": 40,
+      "buyer_count": 28,
+      "item_count": 143
+    },
+    {
+      "date": "2026-01-04",
+      "gmv": 78227.93,
+      "pay_amount": 70611.38,
+      "refund_amount": 540.46,
+      "order_count": 35,
+      "paid_order_count": 35,
+      "buyer_count": 25,
+      "item_count": 147
+    },
+    {
+      "date": "2026-01-05",
+      "gmv": 84979.23,
+      "pay_amount": 76561.47,
+      "refund_amount": 652.78,
+      "order_count": 37,
+      "paid_order_count": 37,
+      "buyer_count": 27,
+      "item_count": 144
+    },
+    {
+      "date": "2026-01-06",
+      "gmv": 69521.63,
+      "pay_amount": 64620.98,
+      "refund_amount": 33.66,
+      "order_count": 33,
+      "paid_order_count": 33,
+      "buyer_count": 23,
+      "item_count": 111
+    },
+    {
+      "date": "2026-01-07",
+      "gmv": 95384.28,
+      "pay_amount": 87764.09,
+      "refund_amount": 16308.89,
+      "order_count": 41,
+      "paid_order_count": 41,
+      "buyer_count": 26,
+      "item_count": 168
+    }
+  ],
+  "categories": [
+    {
+      "category_id": "C003",
+      "category_name": "服饰鞋包",
+      "gmv": 206014.87,
+      "pay_amount": 188272.36,
+      "sale_quantity": 364,
+      "ratio": 0.3606840984464628
+    },
+    {
+      "category_id": "C004",
+      "category_name": "食品饮料",
+      "gmv": 144192.82,
+      "pay_amount": 130637.99,
+      "sale_quantity": 220,
+      "ratio": 0.25027064857533005
+    },
+    {
+      "category_id": "C001",
+      "category_name": "手机数码",
+      "gmv": 104394.51,
+      "pay_amount": 94869.06,
+      "sale_quantity": 114,
+      "ratio": 0.18174606924013376
+    },
+    {
+      "category_id": "C005",
+      "category_name": "家居日用",
+      "gmv": 98812.69,
+      "pay_amount": 89982.47,
+      "sale_quantity": 189,
+      "ratio": 0.17238455006319509
+    },
+    {
+      "category_id": "C002",
+      "category_name": "家用电器",
+      "gmv": 19909.71,
+      "pay_amount": 18224.98,
+      "sale_quantity": 104,
+      "ratio": 0.03491463367487833
+    }
+  ],
+  "top_products": [
+    {
+      "product_id": "P00021",
+      "product_name": "手机数码_商品_0021",
+      "category_name": "手机数码",
+      "sale_quantity": 45,
+      "pay_amount": 38510.81
+    },
+    {
+      "product_id": "P00016",
+      "product_name": "食品饮料_商品_0016",
+      "category_name": "食品饮料",
+      "sale_quantity": 48,
+      "pay_amount": 34554.29
+    },
+    {
+      "product_id": "P00012",
+      "product_name": "手机数码_商品_0012",
+      "category_name": "手机数码",
+      "sale_quantity": 42,
+      "pay_amount": 34172.4
+    },
+    {
+      "product_id": "P00011",
+      "product_name": "服饰鞋包_商品_0011",
+      "category_name": "服饰鞋包",
+      "sale_quantity": 34,
+      "pay_amount": 30126.97
+    },
+    {
+      "product_id": "P00004",
+      "product_name": "服饰鞋包_商品_0004",
+      "category_name": "服饰鞋包",
+      "sale_quantity": 53,
+      "pay_amount": 26992.78
+    }
+  ],
+  "user_segments": [
+    {
+      "segment": "重要价值用户",
+      "count": 10,
+      "ratio": 0.2
+    },
+    {
+      "segment": "重要发展用户",
+      "count": 6,
+      "ratio": 0.12
+    },
+    {
+      "segment": "重要保持用户",
+      "count": 5,
+      "ratio": 0.1
+    },
+    {
+      "segment": "重要挽留用户",
+      "count": 9,
+      "ratio": 0.18
+    },
+    {
+      "segment": "一般用户",
+      "count": 20,
+      "ratio": 0.4
+    }
+  ],
+  "events": {
+    "summary": {
+      "view": 694,
+      "cart": 254,
+      "order": 154,
+      "pay": 98
+    },
+    "daily": [
+      {
+        "date": "2026-01-01",
+        "view": 93,
+        "cart": 40,
+        "order": 24,
+        "pay": 12
+      },
+      {
+        "date": "2026-01-02",
+        "view": 99,
+        "cart": 41,
+        "order": 21,
+        "pay": 16
+      },
+      {
+        "date": "2026-01-03",
+        "view": 95,
+        "cart": 38,
+        "order": 26,
+        "pay": 14
+      },
+      {
+        "date": "2026-01-04",
+        "view": 106,
+        "cart": 23,
+        "order": 22,
+        "pay": 12
+      },
+      {
+        "date": "2026-01-05",
+        "view": 109,
+        "cart": 38,
+        "order": 22,
+        "pay": 17
+      },
+      {
+        "date": "2026-01-06",
+        "view": 111,
+        "cart": 37,
+        "order": 15,
+        "pay": 10
+      },
+      {
+        "date": "2026-01-07",
+        "view": 81,
+        "cart": 37,
+        "order": 24,
+        "pay": 17
+      }
+    ]
+  }
+}

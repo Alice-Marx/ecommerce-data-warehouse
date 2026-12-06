@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="电商零售数仓轻量可视化演示，展示销售、商品、用户分层、行为漏斗和数仓架构。">
+  <link rel="icon" href="data:,">
+  <title>电商零售数仓演示</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#overview" aria-label="返回概览">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M5 9.5 16 3l11 6.5v13L16 29 5 22.5v-13Z" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m5 9.5 11 6.4 11-6.4M16 16v13" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m10.5 6.2 11 6.4v6.2" stroke="currentColor" stroke-width="1.8" opacity=".55"/>
+          </svg>
+        </span>
+        <span>
+          <strong>电商数仓演示</strong>
+          <small>DATA WAREHOUSE SHOWCASE</small>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#sales">销售</a>
+        <a href="#categories">类目</a>
+        <a href="#products">商品</a>
+        <a href="#users">用户</a>
+        <a href="#architecture">架构</a>
+      </nav>
+      <div class="topbar-badges">
+        <span class="badge badge-muted">模拟数据</span>
+        <span class="badge badge-success" id="quality-badge">DQ 校验中</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="overview">
+        <div class="hero-copy">
+          <p class="eyebrow">ODS · DWD · DWS · ADS</p>
+          <h1>把电商业务数据，变成可解释的经营洞察。</h1>
+          <p class="hero-description">
+            一个轻量级数仓展示样例：从用户、商品、订单、支付与行为事件出发，
+            完成分层建模、指标计算和可视化呈现。
+          </p>
+          <div class="hero-tags">
+            <span>Python 数据生成</span>
+            <span>维度建模</span>
+            <span>指标口径</span>
+            <span>静态可视化</span>
+          </div>
+        </div>
+        <aside class="hero-card">
+          <div class="hero-card-header">
+            <span>演示数据范围</span>
+            <strong id="date-range">加载中</strong>
+          </div>
+          <div class="hero-card-grid" id="data-scale"></div>
+          <div class="hero-card-footer">
+            <span class="status-dot"></span>
+            <span id="quality-text">正在读取数据质量报告</span>
+          </div>
+        </aside>
+      </section>
+
+      <section class="kpi-grid" id="kpis" aria-label="核心指标"></section>
+
+      <section class="panel sales-panel" id="sales">
+        <div class="panel-header">
+          <div>
+            <p class="section-kicker">SALES TREND</p>
+            <h2>销售趋势</h2>
+            <p>GMV 与实付金额按天对比，退款单独展示。</p>
+          </div>
+          <div class="chart-legend">
+            <span><i class="legend-dot legend-gmv"></i>GMV</span>
+            <span><i class="legend-dot legend-pay"></i>实付</span>
+            <span><i class="legend-dot legend-refund"></i>退款</span>
+          </div>
+        </div>
+        <div class="chart-container" id="sales-chart"></div>
+      </section>
+
+      <div class="two-column">
+        <section class="panel" id="categories">
+          <div class="panel-header compact">
+            <div>
+              <p class="section-kicker">CATEGORY MIX</p>
+              <h2>类目销售结构</h2>
+              <p>按实付金额统计类目贡献。</p>
+            </div>
+          </div>
+          <div class="bar-list" id="category-chart"></div>
+        </section>
+
+        <section class="panel" id="products">
+          <div class="panel-header compact">
+            <div>
+              <p class="section-kicker">TOP PRODUCTS</p>
+              <h2>商品排行</h2>
+              <p>实付金额最高的 5 个商品。</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>商品</th>
+                  <th>类目</th>
+                  <th class="numeric">销量</th>
+                  <th class="numeric">实付</th>
+                </tr>
+              </thead>
+              <tbody id="top-products"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="two-column">
+        <section class="panel" id="users">
+          <div class="panel-header compact">
+            <div>
+              <p class="section-kicker">USER VALUE</p>
+              <h2>用户价值分层</h2>
+              <p>基于最近消费、消费频次与消费金额的 RFM 分层。</p>
+            </div>
+          </div>
+          <div class="segment-grid" id="segment-chart"></div>
+        </section>
+
+        <section class="panel" id="events">
+          <div class="panel-header compact">
+            <div>
+              <p class="section-kicker">BEHAVIOR FUNNEL</p>
+              <h2>行为转化漏斗</h2>
+              <p>浏览 → 加购 → 下单 → 支付。</p>
+            </div>
+          </div>
+          <div class="funnel-list" id="funnel-chart"></div>
+        </section>
+      </div>
+
+      <section class="panel architecture-panel" id="architecture">
+        <div class="panel-header">
+          <div>
+            <p class="section-kicker">WAREHOUSE LAYERS</p>
+            <h2>数仓分层架构</h2>
+            <p>从贴源数据到应用指标，每一层都有明确职责。</p>
+          </div>
+          <span class="badge badge-outline">星型模型 · SCD2 · 指标字典</span>
+        </div>
+        <div class="layer-flow">
+          <article class="layer-card layer-ods">
+            <span class="layer-index">01</span>
+            <h3>ODS 贴源层</h3>
+            <p>保留源系统原始字段，按天分区，支持审计与回溯。</p>
+            <code>ods_order / ods_payment / ods_user_event</code>
+          </article>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <article class="layer-card layer-dwd">
+            <span class="layer-index">02</span>
+            <h3>DWD 明细层</h3>
+            <p>清洗去重、维度关联，统一事实粒度与代理键。</p>
+            <code>fact_order_item / dim_user / dim_product</code>
+          </article>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <article class="layer-card layer-dws">
+            <span class="layer-index">03</span>
+            <h3>DWS 汇总层</h3>
+            <p>沉淀交易、用户、商品主题指标，减少重复计算。</p>
+            <code>dws_trade_day / dws_user_day / dws_product_day</code>
+          </article>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <article class="layer-card layer-ads">
+            <span class="layer-index">04</span>
+            <h3>ADS 应用层</h3>
+            <p>面向经营日报、类目分析与用户分层输出结果。</p>
+            <code>ads_sales_daily / ads_category_sales / ads_user_rfm</code>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>电商零售数仓演示 · 小规模模拟数据</span>
+      <span>Python · Hive SQL · Spark · Flink · Airflow</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

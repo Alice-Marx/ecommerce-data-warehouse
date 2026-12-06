@@ -1,0 +1,27 @@
+# 轻量仪表盘
+
+纯 HTML/CSS/JavaScript 单页仪表盘，无前端框架依赖。
+
+## 本地预览
+
+```bash
+python src/python/generate_mock_data.py \
+  --output-dir data/demo \
+  --days 7 --users 50 --products 30 --orders 300 --events 1200 --seed 2026
+
+python src/python/local_dq.py --data-dir data/demo --fail-on-error
+python src/python/build_dashboard_data.py --input-dir data/demo --output dashboard/data.json
+
+cd dashboard
+python -m http.server 8088
+```
+
+打开 `http://localhost:8088`。
+
+## 服务器部署
+
+```bash
+bash deploy/aliyun/start_dashboard.sh
+```
+
+默认使用 Nginx Alpine 容器绑定宿主机 80 端口。

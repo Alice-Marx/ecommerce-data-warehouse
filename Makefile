@@ -1,4 +1,4 @@
-.PHONY: help generate dq test build pipeline stack-down
+.PHONY: help generate dq test build pipeline demo stack-down
 
 help:
 	@echo "generate  Generate deterministic mock data"
@@ -6,6 +6,7 @@ help:
 	@echo "test      Run Python unit tests"
 	@echo "build     Build Java and Scala modules with Maven"
 	@echo "pipeline  Run the complete offline pipeline"
+	@echo "demo      Generate small demo data and dashboard JSON"
 	@echo "stack-down Stop Docker Compose services"
 
 generate:
@@ -22,6 +23,11 @@ build:
 
 pipeline:
 	python src/python/run_pipeline.py
+
+demo:
+	python src/python/generate_mock_data.py --output-dir data/demo --days 7 --users 50 --products 30 --orders 300 --events 1200 --seed 2026
+	python src/python/local_dq.py --data-dir data/demo --output outputs/demo_data_quality_report.json --fail-on-error
+	python src/python/build_dashboard_data.py --input-dir data/demo --output dashboard/data.json
 
 stack-down:
 	docker compose down

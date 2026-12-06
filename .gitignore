@@ -10,7 +10,10 @@ target/
 
 data/warehouse/
 data/mock/
+data/demo/
+work/
 outputs/*.json
+outputs/*.png
 
 .DS_Store
 .idea/

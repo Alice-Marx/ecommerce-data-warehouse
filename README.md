@@ -22,6 +22,10 @@
   <a href="#-文档导航">文档导航</a>
 </p>
 
+<p align="center">
+  <a href="https://alicemarx.github.io/ecommerce-data-warehouse/"><strong>🚀 打开在线演示</strong></a>
+</p>
+
 > **项目定位**：面向简历展示与面试讲解的个人项目。全部数据为模拟数据，重点体现数据建模、数据开发、实时计算和工程化能力，不代表企业生产经验。
 
 ---
@@ -88,6 +92,8 @@ flowchart LR
 ecommerce-data-warehouse/
 ├── .github/workflows/          # GitHub Actions CI
 ├── airflow/dags/               # Airflow 每日调度 DAG
+├── dashboard/                  # 轻量可视化展示页
+├── deploy/aliyun/              # 阿里云服务器部署脚本
 ├── docs/                       # 架构、建模、指标、质量、简历与面试文档
 ├── offline-spark-scala/        # Scala Spark 模块
 ├── realtime-flink-java/        # Java Flink 模块
@@ -98,6 +104,7 @@ ecommerce-data-warehouse/
 ├── src/python/                 # 数据生成、DQ、ODS 装载、Kafka 生产、流水线
 ├── tests/                      # Python 单元测试
 ├── data/mock/                  # 运行时生成的模拟数据
+├── data/demo/                  # 小规模展示数据
 ├── outputs/                    # 数据质量报告与验证报告
 ├── docker-compose.yml
 ├── pom.xml
@@ -154,6 +161,33 @@ python src/python/run_pipeline.py --master 'local[*]'
 6. 修复 ODS / DWD 分区元数据。
 7. 执行 DWS / ADS SQL。
 8. 执行数仓内数据质量 SQL。
+
+## 📊 轻量可视化展示
+
+如果目的是快速展示项目，不需要启动 Spark/Flink/Kafka。项目提供一个纯静态仪表盘，数据规模为 7 天、50 用户、30 商品、300 订单、1,200 行为事件。
+
+```bash
+make demo
+cd dashboard
+python -m http.server 8088
+```
+
+打开 `http://localhost:8088`，即可查看：
+
+- GMV、实付、订单数、成交买家、客单价、退款率。
+- 销售趋势、类目结构、商品排行。
+- RFM 用户分层、行为转化漏斗。
+- ODS/DWD/DWS/ADS 数仓分层架构。
+
+![仪表盘预览](docs/assets/dashboard-preview.png)
+
+服务器部署：
+
+```bash
+bash deploy/aliyun/start_dashboard.sh
+```
+
+公网演示地址：**https://alicemarx.github.io/ecommerce-data-warehouse/**
 
 ## 🐳 Docker 组件环境
 
@@ -333,6 +367,7 @@ generate_mock_data
 | [数据质量](docs/04-data-quality.md) | 质量规则、失败策略与对账方法 |
 | [简历展示指南](docs/05-resume-guide.md) | 项目亮点、STAR 讲解、简历写法 |
 | [面试问答](docs/06-interview-qa.md) | 常见面试问题与回答思路 |
+| [岗位对齐](docs/07-jd-alignment.md) | 项目能力与数仓实习生 JD 映射 |
 
 ## 📄 License
 
