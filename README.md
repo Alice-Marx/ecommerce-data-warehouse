@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://alicemarx.github.io/ecommerce-data-warehouse/"><strong>🚀 打开在线演示</strong></a>
+  <a href="https://www.jianweilimarx.top/ecommerce-data-warehouse/"><strong>🚀 打开在线演示</strong></a>
 </p>
 
 > **项目定位**：面向简历展示与面试讲解的个人项目。全部数据为模拟数据，重点体现数据建模、数据开发、实时计算和工程化能力，不代表企业生产经验。
@@ -187,7 +187,7 @@ python -m http.server 8088
 bash deploy/aliyun/start_dashboard.sh
 ```
 
-公网演示地址：**https://alicemarx.github.io/ecommerce-data-warehouse/**
+公网演示地址：**https://www.jianweilimarx.top/ecommerce-data-warehouse/**
 
 ## 🐳 Docker 组件环境
 

@@ -25,3 +25,8 @@ bash deploy/aliyun/start_dashboard.sh
 ```
 
 默认使用 Nginx Alpine 容器绑定宿主机 80 端口。
+
+## 在线地址
+
+- 自定义域名：https://www.jianweilimarx.top/ecommerce-data-warehouse/
+- 链路：域名 → 10.0.0.1 Nginx → WireGuard → 10.0.0.6 Nginx 容器
