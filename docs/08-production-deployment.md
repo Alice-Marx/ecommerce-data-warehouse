@@ -35,8 +35,8 @@ docker compose -f docker-compose.yml -f deploy/prod/docker-compose.yml up -d --b
 在 root-only 环境文件或 Docker secret 中配置：
 
 ```bash
-AI_BASE_URL=https://api.stepfun.com/step_plan/v1/chat/completions
-AI_MODEL=step-5-preview
+AI_BASE_URL=https://api.openai.com/v1/chat/completions
+AI_MODEL=gpt-4o-mini
 AI_API_KEY=<secret>
 ```
 

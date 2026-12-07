@@ -10,11 +10,11 @@
 
 ### 2. 企业模型模式
 
-通过 root-only 环境文件配置模型通道后，服务会调用 OpenAI 兼容接口。默认配置兼容 workshop 模型池的 Step 通道：
+通过 root-only 环境文件配置模型通道后，服务会调用 OpenAI 兼容接口。默认配置使用 OpenAI 兼容格式，可替换为企业模型网关、Azure OpenAI、vLLM、Ollama 等：
 
 ```bash
-AI_BASE_URL=https://api.stepfun.com/step_plan/v1/chat/completions
-AI_MODEL=step-5-preview
+AI_BASE_URL=https://api.openai.com/v1/chat/completions
+AI_MODEL=gpt-4o-mini
 AI_API_KEY=<root-only-secret>
 ```
 

@@ -24,8 +24,8 @@ bash deploy/aliyun/install_ai_service.sh
 企业模式在 `/etc/ecommerce-dw/ai.env` 中配置：
 
 ```bash
-AI_BASE_URL=https://api.stepfun.com/step_plan/v1/chat/completions
-AI_MODEL=step-5-preview
+AI_BASE_URL=https://api.openai.com/v1/chat/completions
+AI_MODEL=gpt-4o-mini
 AI_API_KEY=<root-only-secret>
 ```
 

@@ -34,9 +34,9 @@ load_env_file(ENV_FILE)
 AI_API_KEY = os.getenv("AI_API_KEY", "").strip()
 AI_BASE_URL = os.getenv(
     "AI_BASE_URL",
-    "https://api.stepfun.com/step_plan/v1/chat/completions",
+    "https://api.openai.com/v1/chat/completions",
 ).strip()
-AI_MODEL = os.getenv("AI_MODEL", "step-5-preview").strip()
+AI_MODEL = os.getenv("AI_MODEL", "gpt-4o-mini").strip()
 AI_TIMEOUT = int(os.getenv("AI_TIMEOUT", "60"))
 AI_MAX_TOKENS = int(os.getenv("AI_MAX_TOKENS", "900"))
 AI_HOST = os.getenv("AI_HOST", "127.0.0.1").strip()

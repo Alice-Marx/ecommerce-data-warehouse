@@ -80,8 +80,8 @@ services:
       - "8000:8000"
     environment:
       - AI_API_KEY=${AI_API_KEY:-}
-      - AI_BASE_URL=${AI_BASE_URL:-https://api.stepfun.com/step_plan/v1/chat/completions}
-      - AI_MODEL=${AI_MODEL:-step-5-preview}
+      - AI_BASE_URL=${AI_BASE_URL:-https://api.openai.com/v1/chat/completions}
+      - AI_MODEL=${AI_MODEL:-gpt-4o-mini}
       - AI_DATA_FILE=/app/dashboard/data.json
       - AI_ALLOWED_ORIGINS=${AI_ALLOWED_ORIGINS:-https://www.jianweilimarx.top,http://localhost:8088}
     restart: unless-stopped

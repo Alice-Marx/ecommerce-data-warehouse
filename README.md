@@ -229,7 +229,7 @@ docker compose exec flink-jobmanager flink run \
 
 平台提供企业交付标准的 AI 指标问答入口，支持两种模式：
 
-- **企业模型模式**：通过环境变量接入 OpenAI 兼容模型或 workshop 模型池。
+- **企业模型模式**：通过环境变量接入 OpenAI 兼容模型或企业模型网关。
 - **演示占位模式**：不配置 Key，不调用外部模型，页面保留完整聊天入口。
 
 接口：
